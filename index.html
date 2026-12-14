@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post jadval: funksiyalar sistemasining to‘liqligi</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#26408b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Post jadval<small>Funksiyalar sistemasining to‘liqligini Post teoremasi bo‘yicha tekshirish</small></h1>
+<nav aria-label="Bo‘limlar"><button type="button" data-tab="calc" aria-pressed="true">Hisoblash</button><button type="button" data-tab="theory" aria-pressed="false">Nazariya</button></nav>
+</header>
+<main>
+<div id="tab-calc">
+<div class="card" id="inputCard">
+<h2>Formulalarni kiriting</h2>
+<div id="rows"></div>
+<button type="button" class="sec" id="addBtn">+ Formula qo‘shish</button>
+<div class="pad" id="pad" aria-label="Belgilar paneli">
+<button type="button" data-i="x">x</button><button type="button" data-i="y">y</button><button type="button" data-i="z">z</button>
+<button type="button" data-i="x₁">x₁</button><button type="button" data-i="x₂">x₂</button><button type="button" data-i="x₃">x₃</button>
+<button type="button" data-i="0">0</button><button type="button" data-i="1">1</button><span class="sep"></span>
+<button type="button" data-i="¬" title="inkor">¬</button><button type="button" data-i=" ∧ " title="konyunksiya">∧</button><button type="button" data-i=" ∨ " title="dizyunksiya">∨</button>
+<button type="button" data-i=" → " title="implikatsiya">→</button><button type="button" data-i=" ↔ " title="ekvivalensiya">↔</button><button type="button" data-i=" ⊕ " title="mod 2 yig‘indi">⊕</button>
+<button type="button" data-i=" ↓ " title="Pirs strelkasi">↓</button><button type="button" data-i=" ↑ " title="Sheffer shtrixi">↑</button>
+<button type="button" data-i="(">(</button><button type="button" data-i=")">)</button><button type="button" data-i="BS" aria-label="Orqaga o‘chirish">⌫</button>
+</div>
+<p class="hint">Klaviaturadan: <code>~</code> inkor, <code>&amp;</code> ∧, <code>|</code> ∨, <code>-&gt;</code> →, <code>&lt;-&gt;</code> ↔, <code>^</code> ⊕, <code>nor</code> ↓, <code>nand</code> ↑. Ustuvorlik: ¬, ∧, ∨, ⊕, →, ↔; → o‘ngdan bog‘lanadi. ↑ va ↓ ni boshqa amal bilan aralashtirsangiz, qavs qo‘ying. Inkor chizig‘i butun ifoda ustida bo‘lsa, ¬( … ) yozing. Ko‘pi bilan 6 ta o‘zgaruvchi.</p>
+<div class="acts"><button type="button" class="go" id="solveBtn">Yechish</button><button type="button" class="sec" id="clearBtn">Tozalash</button><button type="button" class="sec" id="printBtn" hidden>Chop etish</button></div>
+</div>
+<div id="out" aria-live="polite"></div>
+</div>
+
+<div id="tab-theory" class="th" hidden>
+<div class="card">
+<h2>Nazariya (5-laboratoriya topshirig‘i)</h2>
+<section><h3>Talablar</h3><p>Talaba topshiriqni alohida daftarda, o‘qituvchi sharhlari uchun joy qoldirib bajaradi. Muqovada ta’lim yo‘nalishi, familiyasi, ismi, guruh raqami va topshiriq nomeri ko‘rsatiladi. Javoblar namunadagi ketma-ketlikda, batafsil, tartibli va nazariy asoslangan holda yoziladi.</p></section>
+
+<section><h3>Funksiyalar sistemasining to‘liqligi va yopiqligi</h3><dl>
+<dt>1-ta’rif</dt><dd>Mantiq algebrasining istalgan funksiyasini Φ = {φ₁,…,φₙ} sistema funksiyalari superpozitsiyasi orqali ifodalash mumkin bo‘lsa, Φ to‘liq sistema deyiladi.</dd>
+<dt>To‘liq sistemalarga asos</dt><dd>Istalgan funksiyani MKNSh yoki MDNSh ko‘rinishida ifodalash mumkin, shuning uchun {xy, x ∨ y, x̄} to‘liq. Istalgan funksiyani Jegalkin ko‘phadiga keltirish mumkin, shuning uchun {xy, x + y, 1} to‘liq.</dd>
+<dt>1-teorema</dt><dd>Φ to‘liq bo‘lsa, unga ikki taraflama Φ* = {φ₁*,…,φₙ*} sistema ham to‘liq.</dd>
+<dt>2-ta’rif</dt><dd>A sistema funksiyalari superpozitsiyasidan hosil bo‘lgan funksiya yana A ning elementi bo‘lsa, A superpozitsiyaga nisbatan yopiq sistema deyiladi.</dd>
+<dt>3-ta’rif</dt><dd>Superpozitsiyaga nisbatan yopiq har qanday funksiyalar sistemasi funksional yopiq sinf deyiladi.</dd>
+<dt>Yopiq sinflarga misollar</dt><dd>bir argumentli funksiyalar sinfi; mantiq algebrasining hamma funksiyalari sinfi (P₂); L — chiziqli funksiyalar; S — o‘z-o‘ziga ikki taraflama funksiyalar; M — monoton funksiyalar; P₀ — nulni saqlovchi funksiyalar; P₁ — birni saqlovchi funksiyalar.</dd>
+<dt>4-ta’rif</dt><dd>Bo‘sh sinfdan va P₂ dan farq qiluvchi funksional yopiq sinf xususiy funksional yopiq sinf deyiladi. Sistema to‘liq bo‘lishi uchun unda har qanday xususiy funksional yopiq sinfga kirmaydigan funksiya topilishi yetarli va zarur.</dd>
+<dt>5-ta’rif</dt><dd>O‘zidan va P₂ dan farq qiluvchi funksional yopiq sinflarga kirmaydigan xususiy funksional yopiq sinf maksimal funksional yopiq sinf deyiladi. Mantiq algebrasida beshta maksimal yopiq sinf bor: P₀, P₁, M, S, L.</dd></dl></section>
+
+<section><h3>Post teoremasi</h3>
+<p>Φ = {φ₁,…,φₙ} sistema to‘liq bo‘lishi uchun unda P₀, P₁, M, S, L maksimal yopiq sinflarning har biriga kirmaydigan kamida bitta funksiya mavjud bo‘lishi yetarli va zarur. Boshqacha aytganda, Φ faqat shu sinflardan birortasining ham qism to‘plami bo‘lmagandagina to‘liq.</p>
+<p><b>Natija.</b> Mantiq algebrasidagi har qanday funksional yopiq sinf P₀, P₁, M, S, L dan birortasining qism to‘plami bo‘ladi.</p>
+<p><b>Post jadvali.</b> Qatorlarda φ₁,…,φₙ, ustunlarda P₀, P₁, S, L, M. Funksiya sinfga tegishli bo‘lsa “+”, bo‘lmasa “−” qo‘yiladi. Post teoremasiga ko‘ra sistema to‘liq bo‘lishi uchun har bir ustunda kamida bitta “−” bo‘lishi yetarli va zarur. Biror ustundagi hamma belgi “+” bo‘lsa, sistema to‘liq emas (u shu maksimal sinfning qism to‘plami).</p></section>
+
+<section><h3>Yopiq (closure) tushunchasi</h3>
+<p><b>6-ta’rif.</b> A ⊆ P₂ bo‘lsin. A funksiyalarining superpozitsiyasidan hosil bo‘lgan hamma Bul funksiyalari to‘plami A ning yopig‘i deyiladi va [A] bilan belgilanadi.</p>
+<p><b>Xossalari:</b> 1) A ⊆ [A]; 2) [[A]] = [A]; 3) A₁ ⊆ A₂ bo‘lsa, [A₁] ⊆ [A₂]; 4) [A₁ ∪ A₂] ⊇ [A₁] ∪ [A₂].</p>
+<p><b>7-ta’rif.</b> [A] = A bo‘lsa, A funksional yopiq sinf deyiladi. <b>8-ta’rif.</b> [A] = P₂ bo‘lsa, A to‘liq sistema.</p>
+<p><b>2-misol.</b> A = P₂ bo‘lsa [A] = P₂. A = {1, x₁ + x₂} bo‘lsa, [A] = L. <b>3-misol.</b> P₂ va L funksional yopiq sinf; {1, x₁ + x₂} yopiq sinf emas. Har qanday [A] yopiq sinf bo‘ladi.</p>
+<p class="note">Izoh: PDF da 2) xossa [[A]] ⊆ [A], 1) xossa [A] ⊆ A ko‘rinishida yozilgan; to‘g‘risi yuqoridagicha (A ⊆ [A], [[A]] = [A]).</p></section>
+
+<section><h3>1-misol: to‘liqlikni isbotlash</h3>
+<p>Usul: berilgan sistema orqali ma’lum to‘liq sistemani ifodalash.</p>
+<p>a) {xy, x̄}: x ∨ y = ¬(x̄·ȳ). b) {x ∨ y, x̄}: xy = ¬(x̄ ∨ ȳ). d) {xy, x + y, 1}: har bir funksiya Jegalkin ko‘phadi. e), f) {x ↓ y}, {x | y} (Sheffer): x̄ = φ(x,x); x ∨ y va xy ni φ orqali ifodalash mumkin, masalan xy = φ(φ(x,y), φ(x,y)) (Sheffer shtrixi uchun). g) {x + y, x ∨ y, 1}: x ∨ y = xy + x + y, demak xy = (x ∨ y) + (x + y); d) bandga keladi. h), i), j) ({x + y + z, xy, 0, 1}; {x → y, x̄}; {x → y, 0}) — o‘quvchiga havola qilingan.</p></section>
+
+<section><h3>1-jadval: funksiyalarning sinflarga tegishliligi</h3>
+<div class="tw"><table><tr><th>Funksiya</th><th>P₀</th><th>P₁</th><th>S</th><th>L</th><th>M</th></tr>
+<tr><td>0</td><td>+</td><td>−</td><td>−</td><td>+</td><td>+</td></tr>
+<tr><td>1</td><td>−</td><td>+</td><td>−</td><td>+</td><td>+</td></tr>
+<tr><td>xy</td><td>+</td><td>+</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><td>x + y + z</td><td>+</td><td>+</td><td>+</td><td>+</td><td>−</td></tr>
+<tr><td>x + y</td><td>+</td><td>−</td><td>−</td><td>+</td><td>−</td></tr>
+<tr><td>x̄ȳ ∨ x̄z̄ ∨ ȳz̄</td><td>−</td><td>−</td><td>+</td><td>−</td><td>−</td></tr></table></div></section>
+
+<section><h3>4-misol: to‘liq bo‘lmagan sistemalar</h3>
+<p>Φ₁ = {0, xy, x + y + z}; Φ₂ = {1, xy, x + y + z}; Φ₃ = {x̄ȳ ∨ x̄z̄ ∨ ȳz̄}; Φ₄ = {0, 1, x + y}; Φ₅ = {0, 1, xy}. Post jadvalida har bir sistema uchun bitta ustun faqat “+” dan iborat (ustunlar turlicha: mos ravishda P₀, P₁, S, L, M). Demak beshta sinfning birortasini olib tashlab bo‘lmaydi va ularning hech biri boshqasining qism to‘plami emas.</p>
+<p class="note">Izoh: PDF da Φ₂ “x = y + z” deb yozilgan, bu yerda x + y + z deb olindi (1-jadvaldagi qatorga mos).</p></section>
+
+<section><h3>Namunaviy yechish tartibi</h3>
+<ol>
+<li>O‘zgaruvchilar soni n ni aniqlash, N = 2ⁿ qiymatlar to‘plami.</li>
+<li>Har bir formula uchun oraliq belgilashlar (a, b, c) bilan rostlik (chinlik) jadvalini tuzib, f vektorini yozish.</li>
+<li>P₀: f(0,…,0) = 0 bo‘lsa tegishli. P₁: f(1,…,1) = 1 bo‘lsa tegishli.</li>
+<li>S: f*(x) = ¬f(x̄) topiladi; f* = f bo‘lsa tegishli.</li>
+<li>L: L = a₀xyz + a₁xy + a₂xz + a₃yz + a₄x + a₅y + a₆z + b ko‘phadning koeffitsiyentlari qiymatlarni ketma-ket qo‘yib topiladi; ko‘paytma hadlari qolsa, funksiya chiziqli emas.</li>
+<li>M: α ≺ β bo‘lib f(α) &gt; f(β) bo‘ladigan juftlik topilsa, funksiya monoton emas.</li>
+<li>Post jadvali tuziladi va xulosa chiqariladi.</li></ol>
+<p>PDF dagi namuna: F = {((x₁ → x̄₂) ⊕ (x₂ → x̄₃)) ↔ (x₂ → x₃); (x₂ → x₁)·(x₂ ↓ x₂); ((x₁ ∨ x₂·x̄₃) → (x₂ → x₁·x₃)) ↔ (x₁ ∨ x₃)}. Hujjatda chinlik vektorlari {00110000}, {1010}, {01111101} deb olingan. Hujjatdagi xulosa: sistema to‘liq emas.</p>
+<p class="note">Izoh: (x₂ → x₁)·(x₂ ↓ x₂) = x̄₂ (vektor {1010}), bu chiziqli funksiya, hujjatda esa chiziqli emas deb olingan. Namunani shu dasturda tekshirib ko‘ring (inkor chiziqlarini ¬ bilan yozib).</p></section>
+
+<section><h3>Topshiriq</h3><p>Har bir talaba guruh jurnaliga mos variantni tanlaydi (PDF da 30 ta variant, har birida 3 ta formula). Quyida berilgan funksiyalar sinfining to‘liqligini Post jadvali yordamida tekshiring. Variantlardagi formulalarni “Hisoblash” bo‘limida kiriting.</p></section>
+
+<section><h3>Adabiyot</h3><ol>
+<li>Kenneth H. Rosen, Discrete mathematics and its applications, 7th edition, McGraw-Hill, 2012.</li>
+<li>Гаврилов Г. П., Сапоженко А. А. Сборник задач по дискретной математике. М.: Наука, 1969.</li>
+<li>Яблонский С. В. Введение в дискретную математику. М.: Наука, 1981.</li>
+<li>Лавров И. А., Максимова Л. Л. Задачи по теории множеств, математической логике и теории алгоритмов. М.: Физ.-мат. литература, 1995.</li>
+<li>E. Urunbayev, N. Abdullayeva, Sh. Daliyev, I. Rabbimov. Diskret matematika va matematik mantiq fanidan amaliy mashg‘ulotlar. SamDU nashriyoti, 2019, 201 b.</li>
+<li>Э. Урунбаев. Дискретная математика (УМК), Самарканд, Университет, 2019.</li></ol>
+<p>Internet: dimacs.rutgers.edu; epubs.siam.org (SIDMA); vsppub.com/journals/jn-DisMatApp.html</p></section>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
